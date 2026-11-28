@@ -11,10 +11,8 @@ import { protect, authorize } from "../middlewares/auth.js";
 
 const router = Router();
 
-// Công khai
 router.get("/", getCategories);
 
-// Chỉ admin
 router.post(
   "/",
   protect,

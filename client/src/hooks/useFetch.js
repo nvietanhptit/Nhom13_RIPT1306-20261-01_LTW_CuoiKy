@@ -7,16 +7,14 @@ const useFetch = (url) => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!url) {
-      setLoading(false);
-      return;
-    }
+    if (!url) return;
 
     let ignore = false;
-    setLoading(true);
-    setError("");
 
     const fetchData = async () => {
+      setLoading(true);
+      setError("");
+
       try {
         const res = await axiosInstance.get(url);
         if (!ignore) setData(res.data);

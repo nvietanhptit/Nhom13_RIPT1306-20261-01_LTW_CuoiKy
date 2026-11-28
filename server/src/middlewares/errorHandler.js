@@ -26,6 +26,14 @@ export const errorHandler = (err, req, res, next) => {
     message = "ID không hợp lệ";
   }
 
+  if (err.name === "MulterError") {
+    statusCode = 400;
+    message =
+      err.code === "LIMIT_FILE_SIZE"
+        ? "Dung lượng ảnh vượt quá giới hạn cho phép (tối đa 2MB)"
+        : "Lỗi khi tải ảnh lên";
+  }
+
   if (err.type === "entity.parse.failed") {
     statusCode = 400;
     message = "Dữ liệu JSON không hợp lệ";
