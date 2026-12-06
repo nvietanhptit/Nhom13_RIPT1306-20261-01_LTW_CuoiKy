@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "seed:images": "node src/seeds/seedImages.js",
+    "seed:users": "node src/seeds/seedUsers.js",
     "seed:categories": "node src/seeds/seedCategories.js",
     "seed:recipes": "node src/seeds/seedRecipes.js"
   },
@@ -20,7 +22,8 @@
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.12.1"
+    "mongoose": "^9.12.1",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

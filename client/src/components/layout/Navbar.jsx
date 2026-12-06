@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ChefHat, LogOut, Menu, X } from "lucide-react";
 import useAuth from "../../hooks/useAuth";
+import { useDispatch } from "react-redux";
+import { clearMealPlan } from "../../store/mealPlanSlice";
 
 const navLinkClass = ({ isActive }) =>
   `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
@@ -16,9 +18,11 @@ export default function Navbar() {
   const closeMenu = () => setOpen(false);
   const { user, loading, logout } = useAuth();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleLogout = () => {
     logout();
+    dispatch(clearMealPlan());
     closeMenu();
     navigate("/");
   };
@@ -50,9 +54,13 @@ export default function Navbar() {
           <NavLink to="/" end className={navLinkClass} onClick={closeMenu}>
             Trang chủ
           </NavLink>
-          <NavLink to="/recipes" className={navLinkClass} onClick={closeMenu}>
+          <Link
+            to={{ pathname: "/", hash: "#explore" }}
+            className={navLinkClass({ isActive: false })}
+            onClick={closeMenu}
+          >
             Khám phá
-          </NavLink>
+          </Link>
           {!loading && !user && (
             <>
               <NavLink to="/login" className={navLinkClass} onClick={closeMenu}>
@@ -70,6 +78,34 @@ export default function Navbar() {
 
           {!loading && user && (
             <>
+              <NavLink
+                to="/recipes/mine"
+                className={navLinkClass}
+                onClick={closeMenu}
+              >
+                Công thức của tôi
+              </NavLink>
+              <NavLink
+                to="/favorites"
+                className={navLinkClass}
+                onClick={closeMenu}
+              >
+                Yêu thích
+              </NavLink>
+              <NavLink
+                to="/meal-plan"
+                className={navLinkClass}
+                onClick={closeMenu}
+              >
+                Thực đơn
+              </NavLink>
+              <NavLink
+                to="/recipes/new"
+                className={navLinkClass}
+                onClick={closeMenu}
+              >
+                Đăng công thức
+              </NavLink>
               {user.role === "admin" && (
                 <NavLink
                   to="/admin"

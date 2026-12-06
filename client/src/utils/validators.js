@@ -53,3 +53,46 @@ export const validateRegisterForm = ({
 
   return errors;
 };
+
+export const validateRecipeForm = ({
+  name,
+  category,
+  cookTime,
+  difficulty,
+  ingredients,
+  steps,
+}) => {
+  const errors = {};
+
+  if (!name.trim()) {
+    errors.name = "Vui lòng nhập tên món ăn";
+  } else if (name.trim().length < 3) {
+    errors.name = "Tên món ăn phải có ít nhất 3 ký tự";
+  }
+
+  if (!category) {
+    errors.category = "Vui lòng chọn loại món";
+  }
+
+  if (!cookTime || Number(cookTime) <= 0) {
+    errors.cookTime = "Thời gian nấu phải lớn hơn 0";
+  }
+
+  if (!difficulty) {
+    errors.difficulty = "Vui lòng chọn độ khó";
+  }
+
+  const hasEmptyIngredient = ingredients.some(
+    (item) => !item.name.trim() || !item.quantity.trim(),
+  );
+  if (hasEmptyIngredient) {
+    errors.ingredients = "Vui lòng điền đủ tên và số lượng cho mỗi nguyên liệu";
+  }
+
+  const hasEmptyStep = steps.some((item) => !item.content.trim());
+  if (hasEmptyStep) {
+    errors.steps = "Vui lòng điền đủ nội dung cho mỗi bước nấu";
+  }
+
+  return errors;
+};

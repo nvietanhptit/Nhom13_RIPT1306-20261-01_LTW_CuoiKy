@@ -1,4 +1,5 @@
 import Category from "../models/Category.js";
+import Recipe from "../models/Recipe.js";
 import ApiError from "../utils/ApiError.js";
 
 export const getCategories = async () => {
@@ -25,6 +26,14 @@ export const deleteCategory = async (id) => {
   const category = await Category.findById(id);
   if (!category) {
     throw new ApiError(404, "Không tìm thấy loại món");
+  }
+
+  const inUse = await Recipe.countDocuments({ category: id });
+  if (inUse > 0) {
+    throw new ApiError(
+      409,
+      `Không thể xóa: còn ${inUse} công thức đang thuộc loại món này`,
+    );
   }
 
   await category.deleteOne();

@@ -3,3 +3,9 @@ node_modules/
 dist/
 *.log
 .DS_Store
+uploads/recipes/*
+!uploads/recipes/.gitkeep
+# Biến môi trường (chứa secret)
+.env
+server/.env
+client/.env

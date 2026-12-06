@@ -10,6 +10,8 @@ export default function FormField({
   placeholder,
   autoComplete,
   list,
+  min,
+  onKeyDown,
 }) {
   const id = useId();
   const errorId = `${id}-error`;
@@ -28,6 +30,8 @@ export default function FormField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         list={list}
+        min={min}
+        onKeyDown={onKeyDown}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={`w-full rounded-md border px-3 py-2 text-sm outline-none transition-colors focus:ring-2 ${
