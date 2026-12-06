@@ -5,3 +5,19 @@ export const DIFFICULTY_LABELS = {
   medium: "Trung bình",
   hard: "Khó",
 };
+
+export const DAY_LABELS = [
+  "Thứ Hai",
+  "Thứ Ba",
+  "Thứ Tư",
+  "Thứ Năm",
+  "Thứ Sáu",
+  "Thứ Bảy",
+  "Chủ Nhật",
+];
+
+export const MEAL_LABELS = {
+  breakfast: "Bữa sáng",
+  lunch: "Bữa trưa",
+  dinner: "Bữa tối",
+};
